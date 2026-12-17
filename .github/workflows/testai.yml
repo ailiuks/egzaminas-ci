@@ -11,3 +11,19 @@ jobs:
       - name: Failo patikros
         run: ./testai.sh
         working-directory: failai
+
+  kainos-testai:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Testo patikros
+        run: ./kainos-testas.sh
+        working-directory: failai
+
+  diegimas:
+    runs-on: ubuntu-latest
+    needs: [bash-testai, kainos-testai]
+    steps:
+      - run: echo "Diegimas atliktas"
+
+
